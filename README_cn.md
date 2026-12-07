@@ -1,5 +1,5 @@
 # [tinyuz]
-[![release](https://img.shields.io/badge/release-v1.1.1-blue.svg)](https://github.com/sisong/tinyuz/releases) 
+[![release](https://img.shields.io/badge/release-v1.1.2-blue.svg)](https://github.com/sisong/tinyuz/releases) 
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/sisong/tinyuz/blob/master/LICENSE) 
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-blue.svg)](https://github.com/sisong/tinyuz/pulls)
 [![+issue Welcome](https://img.shields.io/github/issues-raw/sisong/tinyuz?color=green&label=%2Bissue%20welcome)](https://github.com/sisong/tinyuz/issues)   
@@ -15,7 +15,7 @@
 提示：字典越小压缩率越低，而缓冲区较小时只影响解压缩速度。   
 
 支持处理巨大的数据，压缩和解压缩时都支持流式处理。   
-压缩和解压缩速度与数据特性和参数设置有关；在现代 CPU 上，压缩时比较慢约 0.4MB/S--2MB/S，解压缩较快约 180MB/S--300MB/S。   
+压缩和解压缩速度与数据特性和参数设置有关；在现代 CPU 上，压缩时比较慢约 1MB/S--5MB/S，解压缩较快约 180MB/S--300MB/S。   
 
 [tinyuz]: https://github.com/sisong/tinyuz
 [HPatchLite]: https://github.com/sisong/HPatchLite

@@ -1,5 +1,5 @@
 # [tinyuz]
-[![release](https://img.shields.io/badge/release-v1.1.1-blue.svg)](https://github.com/sisong/tinyuz/releases) 
+[![release](https://img.shields.io/badge/release-v1.1.2-blue.svg)](https://github.com/sisong/tinyuz/releases) 
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/sisong/tinyuz/blob/master/LICENSE) 
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-blue.svg)](https://github.com/sisong/tinyuz/pulls)
 [![+issue Welcome](https://img.shields.io/github/issues-raw/sisong/tinyuz?color=green&label=%2Bissue%20welcome)](https://github.com/sisong/tinyuz/issues)   
@@ -17,7 +17,7 @@ Tip: The smaller the dictionary, the lower the compression ratio; while the smal
    
 Large data are supported, both compress and decompress support streaming. 
 The compress and decompress speed is related to the characteristics of the input data and parameter settings; 
-On modern CPUs, compress speed is slower by about 0.4MB/S--2MB/S, and decompress speed is faster by about 180MB/S--300MB/S.   
+On modern CPUs, compress speed is slower by about 1MB/S--5MB/S, and decompress speed is faster by about 180MB/S--300MB/S.   
 
 [tinyuz]: https://github.com/sisong/tinyuz
 [HPatchLite]: https://github.com/sisong/HPatchLite
