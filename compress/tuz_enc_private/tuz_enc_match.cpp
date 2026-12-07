@@ -8,7 +8,8 @@
 namespace _tuz_private{
 
     const TUInt kNullCostValue=~(TUInt)0;
-    #define _k_kBMatchStep   512  // skip by a big match
+    #define _k_kBMatchStep       (1024*8)  // skip by a big match
+    #define _k_kBMatchStep_short    (256)  // skip by a match for short pos
 
     static inline TInt _sstr_eqLen(const tuz_byte* ss_end,size_t maxSaveLength,
                             const  tuz_byte* matchedString,const tuz_byte* curString){
@@ -18,7 +19,7 @@ namespace _tuz_private{
         }
         return eqLen;
     }
-    #define _MatchedAt(isSamePos,dict_pos){ \
+    #define _MatchedAt(isSamePos,dict_pos,kBMatchStep){ \
         const size_t saveDictCost=coder.getSavedDictPosBit<isSamePos>(dict_pos,isHaveData);         \
         const size_t curSaveCost=cost[curi-1]+saveDictCost;             \
         for (TInt mLen=curMinLcp;mLen>=tuz_kMinDictMatchLen;--mLen){    \
@@ -34,7 +35,7 @@ namespace _tuz_private{
             }   \
         }       \
         (*out_maxMatchLen)=((size_t)curMinLcp>(*out_maxMatchLen))?curMinLcp:(*out_maxMatchLen); \
-        if (curMinLcp>=_k_kBMatchStep) return; }
+        if (curMinLcp>=kBMatchStep) return; }
     
     void TMatch::_cost_match(const TInt curString,const size_t curi,
                              size_t* out_maxMatchLen,std::vector<TUInt>& cost){
@@ -49,7 +50,7 @@ namespace _tuz_private{
             TInt curMinLcp=_sstr_eqLen(sstring.src_end,props.maxSaveLength,
                                       sstring.src+matchedString,sstring.src+curString);
             if (curMinLcp>=tuz_kMinDictMatchLen)
-                _MatchedAt(true,back_pos);
+                _MatchedAt(true,back_pos,_k_kBMatchStep);
         }
 
         size_t maxDictPos=props.dictSize-1;
@@ -63,7 +64,7 @@ namespace _tuz_private{
                 TInt curMinLcp=_sstr_eqLen(sstring.src_end,props.maxSaveLength,
                                            sstring.src+matchedString,sstring.src+curString);
                 if (curMinLcp>=tuz_kMinDictMatchLen)
-                    _MatchedAt(false,dict_pos);
+                    _MatchedAt(false,dict_pos,_k_kBMatchStep_short);
             }
             if (maxDictPos<=_kShortPosForLen) 
                 return;
@@ -118,7 +119,7 @@ namespace _tuz_private{
                     ++it_right;
                 }
                 if ((kShortPos<dict_pos)&&(dict_pos<=maxDictPos))
-                    _MatchedAt(false,dict_pos);
+                    _MatchedAt(false,dict_pos,_k_kBMatchStep);
             }
         }
     }
